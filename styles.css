@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#000; color:#fff; }
+
+.bar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 10px 12px; position: sticky; top:0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+}
+.title { font-size: 14px; font-weight: 600; }
+
+.stage { position: relative; width: 100vw; height: calc(100vh - 110px); overflow:hidden; }
+video { position:absolute; inset:0; width:100%; height:100%; object-fit: cover; }
+
+.overlay { position:absolute; inset:0; touch-action:none; } /* 重要：ピンチ等をJSで扱う */
+canvas { position:absolute; inset:0; width:100%; height:100%; }
+
+.hint {
+  position:absolute; left:12px; right:12px; bottom:12px;
+  padding:10px 12px; background:rgba(0,0,0,0.55); border-radius: 12px;
+  font-size: 12px;
+}
+
+.footer {
+  height: 62px; display:flex; gap:10px; align-items:center; justify-content:center;
+  padding: 10px 12px; background: rgba(0,0,0,0.85);
+  position: fixed; left:0; right:0; bottom:0;
+}
+
+.btn {
+  padding: 10px 12px; border-radius: 12px; border:1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08); color:#fff; font-weight:600; font-size: 13px;
+}
+.btn.primary { background: rgba(255,255,255,0.18); }
+.hidden { display:none; }

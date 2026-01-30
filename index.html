@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>バーチャルくまちゃんカメラ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="title">バーチャルくまちゃんカメラ</div>
+    <button id="btnFlip" class="btn">前/背面</button>
+  </header>
+
+  <main class="stage">
+    <!-- カメラ映像 -->
+    <video id="video" playsinline autoplay muted></video>
+
+    <!-- 操作用レイヤ（ジェスチャはここで受ける） -->
+    <div id="overlay" class="overlay">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="hint" id="hint">
+      くまちゃんをドラッグ / ピンチで拡大縮小 / 2本指で回転
+    </div>
+  </main>
+
+  <footer class="footer">
+    <button id="btnReset" class="btn">リセット</button>
+    <button id="btnShot" class="btn primary">撮影</button>
+    <button id="btnCopy" class="btn">投稿文コピー</button>
+  </footer>
+
+  <a id="downloadLink" class="hidden"></a>
+
+  <script src="app.js"></script>
+</body>
+</html>
