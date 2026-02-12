@@ -23,6 +23,22 @@ function awaitImage(img) {
   });
 }
 
+function drawVideoCover(ctx, video, dx, dy, dWidth, dHeight) {
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+  if (!vw || !vh) return;
+
+  // object-fit: cover と同じく、出力領域を埋める倍率を選ぶ
+  const scale = Math.max(dWidth / vw, dHeight / vh);
+
+  const sw = dWidth / scale;   // ソース側で切り出す幅
+  const sh = dHeight / scale;  // ソース側で切り出す高さ
+  const sx = (vw - sw) / 2;    // 中央寄せで切り出す
+  const sy = (vh - sh) / 2;
+
+  ctx.drawImage(video, sx, sy, sw, sh, dx, dy, dWidth, dHeight);
+}
+
 // くまちゃんの状態（画面座標系）
 const state = {
   x: 0, y: 0,
@@ -182,7 +198,7 @@ btnShot.addEventListener("click", async () => {
   const octx = out.getContext("2d");
 
   // 1) videoを描画
-  octx.drawImage(video, 0, 0, outW, outH);
+  drawVideoCover(octx, video, 0, 0, outW, outH);
 
   // 2) くまを同じ変換で描画（表示dprとは別なので、座標はCSSピクセルでOK）
   octx.save();
@@ -239,3 +255,4 @@ btnFlip.addEventListener("click", async () => {
   await startCamera();
   resize();
 })();
+
